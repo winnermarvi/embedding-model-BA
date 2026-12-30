@@ -4,7 +4,10 @@ from pydantic import BaseModel
 from fastembed import TextEmbedding
 
 app = FastAPI()
-model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
+model = TextEmbedding(
+    "sentence-transformers/all-MiniLM-L6-v2",
+    cache_dir="/tmp/model_cache",
+)
 
 class Texts(BaseModel):
     texts: list[str]
